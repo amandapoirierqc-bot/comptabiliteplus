@@ -496,6 +496,7 @@ body{background:#fff}
 .dvn .dvh button{background:#fff;color:var(--green);border:0;border-radius:3px;padding:5px 12px;font-weight:700}
 #bell{position:relative;background:#fff;color:var(--green)}#bell b{background:#d6451d;color:#fff;border-radius:999px;padding:0 7px;margin-left:4px;font-size:.8rem}#bell b:empty{display:none}
 /*END DV*/
+#dlg #pn{-webkit-overflow-scrolling:touch}#dlg #pn:focus{outline:none}#dlg #pn:focus-visible{outline:2px solid var(--green2);outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -1130,12 +1131,12 @@ function show(n,k){
 function open(n){const m=by(n),d=$("#dlg");
   d.innerHTML=`<div class="top"><button class="x" aria-label="Fermer">×</button><div class="bk" id="bk" style="background-image:url('${img(n)}')"></div><img class="full" id="ph" alt="Illustration du module ${m[1]}" src="${img(n)}"></div><h3 class="ttl">${m[1]}</h3>
   <div class="tabs" role="tablist" aria-label="Sections du module">${TABS.map(([k,t])=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-controls="pn">${t}</button>`).join("")}</div>
-  <div class="body panel" id="pn" role="tabpanel"></div>`;
+  <div class="body panel" id="pn" role="tabpanel" tabindex="0"></div>`;
   $("#ph").onerror=e=>{const g=document.createElement("div");g.className="gb";const k=$("#bk");if(k)k.remove();g.textContent="Photo à venir";e.target.replaceWith(g)};d.querySelector(".x").onclick=()=>d.close();
   const tabs=[...d.querySelectorAll('[role=tab]')];
-  tabs.forEach((b,i)=>{b.onclick=()=>show(n,b.dataset.k);
+  tabs.forEach((b,i)=>{b.onclick=()=>{show(n,b.dataset.k);const q=$("#pn");if(q)q.focus({preventScroll:true})};
     b.onkeydown=e=>{const j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(j===null)return;const t=tabs[(j+tabs.length)%tabs.length];t.focus();show(n,t.dataset.k);e.preventDefault()}});
-  show(n,"accueil");d.showModal();d.scrollTop=0}
+  show(n,"accueil");d.showModal();d.scrollTop=0;{const q=$("#pn");if(q)q.focus({preventScroll:true})}}
 const RESP={nom:"Amanda Poirier",courriel:"amanda.poirier.qc"+"\u0040icloud.com"};
 (function(){const p=$("#pol"),r=$("#resp");
 r.textContent=RESP.nom?("Comptabilité + est conçue et administrée par "+RESP.nom+", qui est la personne responsable de la protection des renseignements personnels."+(RESP.courriel?" Pour toute question : "+RESP.courriel+".":"")):"Comptabilité + est administrée par l’enseignante ou l’enseignant responsable de la plateforme, qui est aussi la personne responsable de la protection des renseignements personnels.";
