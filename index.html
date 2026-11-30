@@ -499,6 +499,14 @@ body{background:#fff}
 #dlg #pn{-webkit-overflow-scrolling:touch}#dlg #pn:focus{outline:none}#dlg #pn:focus-visible{outline:2px solid var(--green2);outline-offset:-2px}
 #dlg,#acc,#pol{height:var(--ih,100vh);max-height:var(--ih,100vh)}@supports(height:100dvh){#dlg,#acc,#pol{height:var(--ih,100dvh);max-height:var(--ih,100dvh)}}
 #dlg #pn{padding-bottom:40px}
+/*SCROLL*/
+#dlg[open]{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#dlg .tabs{position:sticky;top:0;z-index:6}
+#dlg #pn{display:block;overflow:visible;min-height:calc(var(--ih,100vh) - 140px);scroll-behavior:auto}
+.doc .sum{top:var(--tabh,51px)}
+.doc table.rcase thead th{top:calc(var(--tabh,51px) + var(--sumh,-18px) + 18px)}
+.doc .st2 thead th{top:var(--tabh,51px)}
+/*END SCROLL*/
 </style>
 </head>
 <body>
@@ -1128,7 +1136,7 @@ function panel(m,k){
 function show(n,k){
   const m=by(n),d=$("#dlg");
   d.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.k===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
-  const p=d.querySelector("#pn");p.setAttribute("aria-labelledby","tab-"+k);p.innerHTML=panel(m,k);initDoc(p,n);if(k==="devoirs"&&window.__dv)window.__dv.render(p,n);
+  const p=d.querySelector("#pn");p.setAttribute("aria-labelledby","tab-"+k);p.innerHTML=panel(m,k);{const tb=d.querySelector(".tabs");if(tb&&d.scrollTop>tb.offsetTop)d.scrollTop=tb.offsetTop}initDoc(p,n);if(k==="devoirs"&&window.__dv)window.__dv.render(p,n);
 }
 function open(n){const m=by(n),d=$("#dlg");
   d.innerHTML=`<div class="top"><button class="x" aria-label="Fermer">×</button><div class="bk" id="bk" style="background-image:url('${img(n)}')"></div><img class="full" id="ph" alt="Illustration du module ${m[1]}" src="${img(n)}"></div><h3 class="ttl">${m[1]}</h3>
@@ -1138,9 +1146,8 @@ function open(n){const m=by(n),d=$("#dlg");
   const tabs=[...d.querySelectorAll('[role=tab]')];
   tabs.forEach((b,i)=>{b.onclick=()=>{show(n,b.dataset.k);const q=$("#pn");if(q)q.focus({preventScroll:true})};
     b.onkeydown=e=>{const j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(j===null)return;const t=tabs[(j+tabs.length)%tabs.length];t.focus();show(n,t.dataset.k);e.preventDefault()}});
-  show(n,"accueil");d.showModal();d.scrollTop=0;{const q=$("#pn");if(q)q.focus({preventScroll:true})}}
+  show(n,"accueil");d.showModal();d.scrollTop=0;{const tb=d.querySelector(".tabs");if(tb)d.style.setProperty("--tabh",tb.offsetHeight+"px");addEventListener("resize",()=>{const t=d.querySelector(".tabs");if(t)d.style.setProperty("--tabh",t.offsetHeight+"px")})}{const q=$("#pn");if(q)q.focus({preventScroll:true})}}
 (function(){const f=()=>document.documentElement.style.setProperty("--ih",window.innerHeight+"px");f();addEventListener("resize",f);addEventListener("orientationchange",()=>setTimeout(f,200));if(window.visualViewport)visualViewport.addEventListener("resize",f)})();
-document.addEventListener("wheel",e=>{const d=document.getElementById("dlg");if(!d||!d.open||!d.contains(e.target)||e.target.closest("#pn")||e.ctrlKey)return;const p=document.getElementById("pn");if(!p)return;p.scrollTop+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?p.clientHeight:1);e.preventDefault()},{passive:false});
 const RESP={nom:"Amanda Poirier",courriel:"amanda.poirier.qc"+"\u0040icloud.com"};
 (function(){const p=$("#pol"),r=$("#resp");
 r.textContent=RESP.nom?("Comptabilité + est conçue et administrée par "+RESP.nom+", qui est la personne responsable de la protection des renseignements personnels."+(RESP.courriel?" Pour toute question : "+RESP.courriel+".":"")):"Comptabilité + est administrée par l’enseignante ou l’enseignant responsable de la plateforme, qui est aussi la personne responsable de la protection des renseignements personnels.";
