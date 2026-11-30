@@ -497,6 +497,8 @@ body{background:#fff}
 #bell{position:relative;background:#fff;color:var(--green)}#bell b{background:#d6451d;color:#fff;border-radius:999px;padding:0 7px;margin-left:4px;font-size:.8rem}#bell b:empty{display:none}
 /*END DV*/
 #dlg #pn{-webkit-overflow-scrolling:touch}#dlg #pn:focus{outline:none}#dlg #pn:focus-visible{outline:2px solid var(--green2);outline-offset:-2px}
+#dlg,#acc,#pol{height:var(--ih,100vh);max-height:var(--ih,100vh)}@supports(height:100dvh){#dlg,#acc,#pol{height:var(--ih,100dvh);max-height:var(--ih,100dvh)}}
+#dlg #pn{padding-bottom:40px}
 </style>
 </head>
 <body>
@@ -1137,6 +1139,7 @@ function open(n){const m=by(n),d=$("#dlg");
   tabs.forEach((b,i)=>{b.onclick=()=>{show(n,b.dataset.k);const q=$("#pn");if(q)q.focus({preventScroll:true})};
     b.onkeydown=e=>{const j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(j===null)return;const t=tabs[(j+tabs.length)%tabs.length];t.focus();show(n,t.dataset.k);e.preventDefault()}});
   show(n,"accueil");d.showModal();d.scrollTop=0;{const q=$("#pn");if(q)q.focus({preventScroll:true})}}
+(function(){const f=()=>document.documentElement.style.setProperty("--ih",window.innerHeight+"px");f();addEventListener("resize",f);addEventListener("orientationchange",()=>setTimeout(f,200));if(window.visualViewport)visualViewport.addEventListener("resize",f)})();
 const RESP={nom:"Amanda Poirier",courriel:"amanda.poirier.qc"+"\u0040icloud.com"};
 (function(){const p=$("#pol"),r=$("#resp");
 r.textContent=RESP.nom?("Comptabilité + est conçue et administrée par "+RESP.nom+", qui est la personne responsable de la protection des renseignements personnels."+(RESP.courriel?" Pour toute question : "+RESP.courriel+".":"")):"Comptabilité + est administrée par l’enseignante ou l’enseignant responsable de la plateforme, qui est aussi la personne responsable de la protection des renseignements personnels.";
